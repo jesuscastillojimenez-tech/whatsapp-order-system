@@ -1,0 +1,19 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+venv_*/
+.venv/
+
+# Logs y binarios locales
+*.log
+*.exe
+
+# Sistema
+.DS_Store
+Thumbs.db

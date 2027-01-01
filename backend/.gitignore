@@ -1,0 +1,4 @@
+venv/
+.env
+# Copia del mapa LID → número (tiene teléfonos de clientes)
+datos/

@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+  Modo oscuro de las pantallas del personal (botón 🌙 en el encabezado).
+  En lugar de duplicar clases, se cambian los colores de la paleta dentro de `.oscuro`:
+  - Grises (stone): se invierten (el fondo claro pasa a oscuro y el texto oscuro a claro).
+  - Tonos suaves de fondo/borde (50-300) de cada color: pasan a versiones oscuras.
+  - Textos de color fuerte (700-900): pasan a versiones claras para que se lean.
+  Los botones de color sólido (naranja, verde, rojo 600) no cambian.
+*/
+.oscuro {
+  color-scheme: dark;
+
+  --color-stone-50: #24201d;
+  --color-stone-100: #12100e;
+  --color-stone-200: #36312d;
+  --color-stone-300: #4a4440;
+  --color-stone-400: #8a837d;
+  --color-stone-500: #a8a29e;
+  --color-stone-600: #c4bebb;
+  --color-stone-700: #d9d5d2;
+  --color-stone-800: #ebe8e6;
+  --color-stone-900: #f7f5f4;
+
+  --color-amber-50: #2b1f08;
+  --color-amber-100: #3b2a0a;
+  --color-amber-200: #5a3f0e;
+  --color-amber-300: #7a5512;
+  --color-green-50: #0e2416;
+  --color-green-100: #12301d;
+  --color-green-200: #1b4a2c;
+  --color-green-300: #24603a;
+  --color-red-50: #2c1212;
+  --color-red-200: #5a2020;
+  --color-sky-100: #0e2a3b;
+  --color-sky-300: #1d5575;
+  --color-orange-50: #2e1a0c;
+  --color-orange-200: #6b3a14;
+}
+
+/* Tarjetas: el blanco pasa a gris muy oscuro (el texto blanco de los botones se queda blanco) */
+.oscuro .bg-white { background-color: #1f1b18; }
+.oscuro .bg-white\/95 { background-color: rgb(31 27 24 / 0.95); }
+
+/* Textos de color: versiones claras que se leen sobre fondo oscuro */
+.oscuro .text-green-700, .oscuro .text-green-800 { color: #6ee7a0; }
+.oscuro .text-red-700, .oscuro .text-red-800, .oscuro .text-red-900 { color: #fca5a5; }
+.oscuro .text-amber-700, .oscuro .text-amber-800, .oscuro .text-amber-900 { color: #fcd34d; }
+.oscuro .text-sky-800 { color: #7dd3fc; }
+.oscuro .text-orange-700 { color: #fdba74; }
+.oscuro .border-orange-600 { border-color: #fb923c; }
+
+/*
+  Pedidos de última hora: avisos que parpadean hasta que alguien toca "Enterado" (components/Urgentes.tsx).
+  - .alerta-viva: la franja roja de arriba (cambia entre dos rojos; el texto blanco se lee siempre).
+  - .aro-vivo: un aro rojo que aparece y desaparece alrededor del botón del lugar o del renglón del pedido.
+  Quien pidió menos movimiento en su aparato los ve fijos, en rojo.
+*/
+@keyframes alerta-viva { 0%, 49% { background-color: #dc2626; } 50%, 100% { background-color: #7f1d1d; } }
+.alerta-viva { background-color: #dc2626; animation: alerta-viva 1s linear infinite; }
+@keyframes aro-vivo { 0%, 49% { box-shadow: 0 0 0 5px #dc2626; } 50%, 100% { box-shadow: 0 0 0 5px transparent; } }
+.aro-vivo { box-shadow: 0 0 0 5px #dc2626; animation: aro-vivo 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .alerta-viva, .aro-vivo { animation: none; }
+}
+
+/* Pedido nuevo: el cuadro verde que parpadea (components/NuevosPedidos.tsx). Más tranquilo que el rojo de última hora. */
+@keyframes aviso-nuevo { 0%, 49% { background-color: #15803d; } 50%, 100% { background-color: #14532d; } }
+.aviso-nuevo { background-color: #15803d; animation: aviso-nuevo 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .aviso-nuevo { animation: none; }
+}
+
+/*
+  Empaque: una persona recién empacada (se tachó su última comida). Primero su renglón se ilumina en verde donde está y
+  se desliza hacia afuera (.renglon-saliendo); luego aparece en "Ya empacados" con un destello verde que se apaga
+  (.renglon-llegando; también al destachar y regresar arriba). Así se nota a dónde se fue (25/11: "no se nota cuando se
+  quita"). Cuando un lugar queda todo empacado, su hoja se ilumina (.hoja-terminando) antes de quitarse de la vista.
+*/
+@keyframes renglon-sale {
+  0% { background-color: #86efac; opacity: 1; transform: translateX(0); }
+  55% { background-color: #4ade80; opacity: 1; transform: translateX(0); }
+  100% { background-color: #bbf7d0; opacity: 0; transform: translateX(2.5rem); }
+}
+.renglon-saliendo { animation: renglon-sale 0.9s ease-in forwards; }
+@keyframes renglon-llega { 0% { background-color: #4ade80; } 100% { background-color: transparent; } }
+.renglon-llegando { animation: renglon-llega 2.4s ease-out; }
+@keyframes hoja-termina {
+  0%, 60% { box-shadow: 0 0 0 5px #16a34a; opacity: 1; transform: scale(1); }
+  100% { box-shadow: 0 0 0 5px #16a34a; opacity: 0; transform: scale(0.97); }
+}
+.hoja-terminando { animation: hoja-termina 2s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .renglon-saliendo, .renglon-llegando, .hoja-terminando { animation: none; }
+  .renglon-saliendo, .renglon-llegando { background-color: #bbf7d0; }
+  .hoja-terminando { box-shadow: 0 0 0 5px #16a34a; }
+}

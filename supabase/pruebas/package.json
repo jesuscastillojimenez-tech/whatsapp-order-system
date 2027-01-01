@@ -1,0 +1,7 @@
+{
+  "name": "pruebas-migraciones",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node probar_migraciones.mjs" },
+  "dependencies": { "@electric-sql/pglite": "0.3.14" }
+}
